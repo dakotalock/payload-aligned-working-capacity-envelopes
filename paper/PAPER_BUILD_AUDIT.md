@@ -52,10 +52,10 @@ not included in the manuscript or arXiv source package.
 
 The stale exploratory inverse-threshold figure and all dossier notes are
 excluded.  Archive SHA-256:
-`ee3fcc9634cb945abc64d1105275b48b8472dda8966da8aa8660631557148f9a`.
+`2688762e2b8d6ac9ed8f49080be5fdcc5e934bce60f2d8750f9e00b3a598b98b`.
 
 Final manuscript SHA-256:
-`ee78daa70067ed3ae113ade09d0b59cffc27fd5782c2ac7b7c7f6976ccab8ff0`.
+`1be9f10685c01dc7b8e9ea110cd7662a683844f91471967a73118e2a254fe6b6`.
 
 ## Logical self-containment
 
