@@ -6,7 +6,7 @@ authors:
   - family-names: "Lock"
     given-names: "Dakota Rain"
 date-released: 2026-08-02
-version: 1.0.0
+version: 1.0.2
 url: "https://github.com/dakotalock/payload-aligned-working-capacity-envelopes"
 repository-code: "https://github.com/dakotalock/payload-aligned-working-capacity-envelopes"
 keywords:

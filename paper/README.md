@@ -5,7 +5,7 @@
 **Exact Payload-Aligned Working-Capacity Envelopes for Finite-State
 Exponential-Tilt Adsorption Models**
 
-Author: Dakota Rain Lock, Independent Researcher, Colorado, USA.
+Author: Dakota Rain Lock, Independent Researcher, Denver, Colorado, USA.
 
 The manuscript is a theoretical exclusion and inverse-design paper. It does
 not report discovery, synthesis, or experimental validation of a carbon-capture

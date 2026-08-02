@@ -1,121 +1,156 @@
-\begin{thebibliography}{10}
+\begin{thebibliography}{18}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
 
-\bibitem{McDannald2025}
-Austin McDannald, Daniel~W. Siderius, Brian DeCost, Kamal Choudhary, and
-  Diana~L. Ortiz-Montalvo.
-\newblock Intrinsic direct air capture.
-\newblock {\em Chem. Sci.}, 16:18352--18363, 2025.
-\newblock \url{https://doi.org/10.1039/D5SC06099K}.
-
-\bibitem{Siderius2025}
-Daniel~W. Siderius, Jack~D. Evans, Paul Iacomi, Louis Vanduyfhuys, Veronique
-  Van~Speybroeck, Volodymyr Bon, and Stefan Kaskel.
-\newblock Best-practice reporting for porous materials adsorption data.
-\newblock {\em Angew. Chem. Int. Ed.}, 64:e202513606, 2025.
-\newblock \url{https://doi.org/10.1002/anie.202513606}.
-
-\bibitem{Matranga1992}
-K.~R. Matranga, A.~L. Myers, and E.~D. Glandt.
-\newblock Storage of natural gas by adsorption on activated carbon.
-\newblock {\em Chem. Eng. Sci.}, 47(7):1569--1579, 1992.
-\newblock \url{https://doi.org/10.1016/0009-2509(92)85005-V}.
-
-\bibitem{BhatiaMyers2006}
+\bibitem[Bhatia and Myers(2006)]{BhatiaMyers2006}
 Suresh~K. Bhatia and Alan~L. Myers.
 \newblock Optimum conditions for adsorptive storage.
-\newblock {\em Langmuir}, 22(4):1688--1700, 2006.
+\newblock \emph{Langmuir}, 22\penalty0 (4):\penalty0 1688--1700, 2006.
+\newblock \doi{10.1021/la0523816}.
 \newblock \url{https://doi.org/10.1021/la0523816}.
 
-\bibitem{Simon2014}
-Cory~M. Simon, Jihan Kim, Li-Chiang Lin, Richard~L. Martin, Maciej Haranczyk,
-  and Berend Smit.
-\newblock Optimizing nanoporous materials for gas storage.
-\newblock {\em Phys. Chem. Chem. Phys.}, 16(12):5499--5513, 2014.
-\newblock \url{https://doi.org/10.1039/C3CP55039G}.
-
-\bibitem{Birkhoff1957}
+\bibitem[Birkhoff(1957)]{Birkhoff1957}
 Garrett Birkhoff.
 \newblock Extensions of {Jentzsch}'s theorem.
-\newblock {\em Trans. Amer. Math. Soc.}, 85:219--227, 1957.
+\newblock \emph{Trans. Amer. Math. Soc.}, 85:\penalty0 219--227, 1957.
+\newblock \doi{10.1090/S0002-9947-1957-0087058-6}.
 \newblock \url{https://doi.org/10.1090/S0002-9947-1957-0087058-6}.
 
-\bibitem{Bushell1973Hilbert}
+\bibitem[Bushell(1973)]{Bushell1973Hilbert}
 P.~J. Bushell.
 \newblock Hilbert's metric and positive contraction mappings in a banach space.
-\newblock {\em Arch. Ration. Mech. Anal.}, 52:330--338, 1973.
+\newblock \emph{Arch. Ration. Mech. Anal.}, 52:\penalty0 330--338, 1973.
+\newblock \doi{10.1007/BF00247467}.
 \newblock \url{https://doi.org/10.1007/BF00247467}.
 
-\bibitem{Reeb2011}
-David Reeb, Michael~J. Kastoryano, and Michael~M. Wolf.
-\newblock Hilbert's projective metric in quantum information theory.
-\newblock {\em J. Math. Phys.}, 52(8):082201, 2011.
-\newblock \url{https://doi.org/10.1063/1.3615729}.
+\bibitem[Charnes and Cooper(1962)]{CharnesCooper1962}
+Abraham Charnes and William~W. Cooper.
+\newblock Programming with linear fractional functionals.
+\newblock \emph{Naval Res. Logist. Quart.}, 9\penalty0 (3--4):\penalty0
+  181--186, 1962.
+\newblock \doi{10.1002/nav.3800090303}.
+\newblock \url{https://doi.org/10.1002/nav.3800090303}.
 
-\bibitem{Wasserman1993}
-Larry Wasserman, Michael Lavine, and Robert~L. Wolpert.
-\newblock Linearization of {Bayesian} robustness problems.
-\newblock {\em J. Stat. Plan. Inference}, 37(3):307--316, 1993.
-\newblock \url{https://doi.org/10.1016/0378-3758(93)90109-J}.
-
-\bibitem{Lavine1991}
-Michael Lavine.
-\newblock Sensitivity in {Bayesian} statistics: The prior and the likelihood.
-\newblock {\em J. Amer. Statist. Assoc.}, 86(414):396--399, 1991.
-\newblock \url{https://doi.org/10.1080/01621459.1991.10475055}.
-
-\bibitem{LavineWassermanWolpert1991}
-Michael Lavine, Larry Wasserman, and Robert~L. Wolpert.
-\newblock Bayesian inference with specified prior marginals.
-\newblock {\em J. Amer. Statist. Assoc.}, 86(416):964--971, 1991.
-\newblock \url{https://doi.org/10.1080/01621459.1991.10475139}.
-
-\bibitem{Cozman1999}
+\bibitem[Cozman(1999)]{Cozman1999}
 F{\'a}bio~G. Cozman.
 \newblock Calculation of posterior bounds given convex sets of prior
   probability measures and likelihood functions.
-\newblock {\em J. Comput. Graph. Stat.}, 8(4):824--838, 1999.
+\newblock \emph{J. Comput. Graph. Stat.}, 8\penalty0 (4):\penalty0 824--838,
+  1999.
+\newblock \doi{10.1080/10618600.1999.10474851}.
 \newblock \url{https://doi.org/10.1080/10618600.1999.10474851}.
 
-\bibitem{CharnesCooper1962}
-Abraham Charnes and William~W. Cooper.
-\newblock Programming with linear fractional functionals.
-\newblock {\em Naval Res. Logist. Quart.}, 9(3--4):181--186, 1962.
-\newblock \url{https://doi.org/10.1002/nav.3800090303}.
-
-\bibitem{Dinkelbach1967}
+\bibitem[Dinkelbach(1967)]{Dinkelbach1967}
 Werner Dinkelbach.
 \newblock On nonlinear fractional programming.
-\newblock {\em Manage. Sci.}, 13(7):492--498, 1967.
+\newblock \emph{Manage. Sci.}, 13\penalty0 (7):\penalty0 492--498, 1967.
+\newblock \doi{10.1287/mnsc.13.7.492}.
 \newblock \url{https://doi.org/10.1287/mnsc.13.7.492}.
 
-\bibitem{Gruss1935}
+\bibitem[Gr{\"u}ss(1935)]{Gruss1935}
 Gerhard Gr{\"u}ss.
 \newblock {\"U}ber das maximum des absoluten betrages von
   $\frac{1}{b-a}\int_a^b f(x)g(x)\,dx-\frac{1}{(b-a)^2}\int_a^b
   f(x)\,dx\int_a^b g(x)\,dx$.
-\newblock {\em Math. Z.}, 39:215--226, 1935.
+\newblock \emph{Math. Z.}, 39:\penalty0 215--226, 1935.
+\newblock \doi{10.1007/BF01201355}.
 \newblock \url{https://doi.org/10.1007/BF01201355}.
 
-\bibitem{Winkler1988}
-Gerhard Winkler.
-\newblock Extreme points of moment sets.
-\newblock {\em Math. Oper. Res.}, 13(4):581--587, 1988.
-\newblock \url{https://doi.org/10.1287/moor.13.4.581}.
+\bibitem[Lavine(1991)]{Lavine1991}
+Michael Lavine.
+\newblock Sensitivity in {Bayesian} statistics: The prior and the likelihood.
+\newblock \emph{J. Amer. Statist. Assoc.}, 86\penalty0 (414):\penalty0
+  396--399, 1991.
+\newblock \doi{10.1080/01621459.1991.10475055}.
+\newblock \url{https://doi.org/10.1080/01621459.1991.10475055}.
 
-\bibitem{Shen2026}
+\bibitem[Lavine et~al.(1991)Lavine, Wasserman, and
+  Wolpert]{LavineWassermanWolpert1991}
+Michael Lavine, Larry Wasserman, and Robert~L. Wolpert.
+\newblock Bayesian inference with specified prior marginals.
+\newblock \emph{J. Amer. Statist. Assoc.}, 86\penalty0 (416):\penalty0
+  964--971, 1991.
+\newblock \doi{10.1080/01621459.1991.10475139}.
+\newblock \url{https://doi.org/10.1080/01621459.1991.10475139}.
+
+\bibitem[Matranga et~al.(1992)Matranga, Myers, and Glandt]{Matranga1992}
+K.~R. Matranga, A.~L. Myers, and E.~D. Glandt.
+\newblock Storage of natural gas by adsorption on activated carbon.
+\newblock \emph{Chem. Eng. Sci.}, 47\penalty0 (7):\penalty0 1569--1579, 1992.
+\newblock \doi{10.1016/0009-2509(92)85005-V}.
+\newblock \url{https://doi.org/10.1016/0009-2509(92)85005-V}.
+
+\bibitem[McDannald et~al.(2025)McDannald, Siderius, DeCost, Choudhary, and
+  Ortiz-Montalvo]{McDannald2025}
+Austin McDannald, Daniel~W. Siderius, Brian DeCost, Kamal Choudhary, and
+  Diana~L. Ortiz-Montalvo.
+\newblock Intrinsic direct air capture.
+\newblock \emph{Chem. Sci.}, 16:\penalty0 18352--18363, 2025.
+\newblock \doi{10.1039/D5SC06099K}.
+\newblock \url{https://doi.org/10.1039/D5SC06099K}.
+
+\bibitem[Reeb et~al.(2011)Reeb, Kastoryano, and Wolf]{Reeb2011}
+David Reeb, Michael~J. Kastoryano, and Michael~M. Wolf.
+\newblock Hilbert's projective metric in quantum information theory.
+\newblock \emph{J. Math. Phys.}, 52\penalty0 (8):\penalty0 082201, 2011.
+\newblock \doi{10.1063/1.3615729}.
+\newblock \url{https://doi.org/10.1063/1.3615729}.
+
+\bibitem[Shen et~al.(2026)Shen, Pang, Zhao, Chen, Zhao, Ye, Zhang, Li, Li, Xu,
+  Meng, Gao, and Zhang]{Shen2026}
 Yao Shen, Kai Pang, Weichen Zhao, Liang Chen, Jingkai Zhao, Jiexu Ye, Beini
   Zhang, Sujing Li, Wei Li, Zhen Xu, Jing Meng, Xiang Gao, and Shihan Zhang.
 \newblock Proton trap engineered electric swing adsorption for scalable and
   cost-effective direct air capture.
-\newblock {\em Nat. Commun.}, 2026.
+\newblock \emph{Nat. Commun.}, 2026.
+\newblock \doi{10.1038/s41467-026-75916-7}.
 \newblock Unedited early version;
   \url{https://doi.org/10.1038/s41467-026-75916-7}.
 
-\bibitem{Simon2017}
+\bibitem[Siderius et~al.(2025)Siderius, Evans, Iacomi, Vanduyfhuys,
+  Van~Speybroeck, Bon, and Kaskel]{Siderius2025}
+Daniel~W. Siderius, Jack~D. Evans, Paul Iacomi, Louis Vanduyfhuys, Veronique
+  Van~Speybroeck, Volodymyr Bon, and Stefan Kaskel.
+\newblock Best-practice reporting for porous materials adsorption data.
+\newblock \emph{Angew. Chem. Int. Ed.}, 64:\penalty0 e202513606, 2025.
+\newblock \doi{10.1002/anie.202513606}.
+\newblock \url{https://doi.org/10.1002/anie.202513606}.
+
+\bibitem[Simon et~al.(2014)Simon, Kim, Lin, Martin, Haranczyk, and
+  Smit]{Simon2014}
+Cory~M. Simon, Jihan Kim, Li-Chiang Lin, Richard~L. Martin, Maciej Haranczyk,
+  and Berend Smit.
+\newblock Optimizing nanoporous materials for gas storage.
+\newblock \emph{Phys. Chem. Chem. Phys.}, 16\penalty0 (12):\penalty0
+  5499--5513, 2014.
+\newblock \doi{10.1039/C3CP55039G}.
+\newblock \url{https://doi.org/10.1039/C3CP55039G}.
+
+\bibitem[Simon et~al.(2017)Simon, Braun, Carraro, and Smit]{Simon2017}
 Cory~M. Simon, Efrem Braun, Carlo Carraro, and Berend Smit.
 \newblock Statistical mechanical model of gas adsorption in porous crystals
   with dynamic moieties.
-\newblock {\em Proc. Natl. Acad. Sci. USA}, 114(3):E287--E296, 2017.
+\newblock \emph{Proc. Natl. Acad. Sci. USA}, 114\penalty0 (3):\penalty0
+  E287--E296, 2017.
+\newblock \doi{10.1073/pnas.1613874114}.
 \newblock \url{https://doi.org/10.1073/pnas.1613874114}.
+
+\bibitem[Wasserman et~al.(1993)Wasserman, Lavine, and Wolpert]{Wasserman1993}
+Larry Wasserman, Michael Lavine, and Robert~L. Wolpert.
+\newblock Linearization of {Bayesian} robustness problems.
+\newblock \emph{J. Stat. Plan. Inference}, 37\penalty0 (3):\penalty0 307--316,
+  1993.
+\newblock \doi{10.1016/0378-3758(93)90109-J}.
+\newblock \url{https://doi.org/10.1016/0378-3758(93)90109-J}.
+
+\bibitem[Winkler(1988)]{Winkler1988}
+Gerhard Winkler.
+\newblock Extreme points of moment sets.
+\newblock \emph{Math. Oper. Res.}, 13\penalty0 (4):\penalty0 581--587, 1988.
+\newblock \doi{10.1287/moor.13.4.581}.
+\newblock \url{https://doi.org/10.1287/moor.13.4.581}.
 
 \end{thebibliography}

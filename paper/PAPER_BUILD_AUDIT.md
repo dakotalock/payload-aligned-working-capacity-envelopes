@@ -22,7 +22,8 @@
 - Undefined citations: 0
 - Undefined references: 0
 - Overfull boxes: 0
-- Underfull-box warnings: 0
+- Underfull-box warnings: 1 (a non-substantive line-break warning in the
+  Gr\"uss bibliography entry)
 - Other LaTeX warnings: 0
 - Missing source files: 0
 - Absolute paths inside manuscript source: 0
@@ -52,10 +53,10 @@ not included in the manuscript or arXiv source package.
 
 The stale exploratory inverse-threshold figure and all dossier notes are
 excluded.  Archive SHA-256:
-`2688762e2b8d6ac9ed8f49080be5fdcc5e934bce60f2d8750f9e00b3a598b98b`.
+`f4c01282c523994128fcc4a19777dde992325f929a0dfd1dc466fae3023aecb2`.
 
 Final manuscript SHA-256:
-`1be9f10685c01dc7b8e9ea110cd7662a683844f91471967a73118e2a254fe6b6`.
+`772497cdc91289846deffc4c73a6bdf88012015e6125984ab56a9d3b0e2de572`.
 
 ## Logical self-containment
 

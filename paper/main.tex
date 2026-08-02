@@ -7,6 +7,7 @@
 \usepackage{graphicx}
 \usepackage{xcolor}
 \usepackage{enumitem}
+\usepackage[authoryear,round]{natbib}
 \usepackage{hyperref}
 \usepackage[nameinlink,noabbrev]{cleveref}
 
@@ -1122,7 +1123,10 @@ Computational discovery of a record material
 \bottomrule
 \end{longtable}
 
-\bibliographystyle{unsrt}
+\begingroup
+\sloppy
+\bibliographystyle{plainnat}
 \bibliography{references}
+\endgroup
 
 \end{document}
