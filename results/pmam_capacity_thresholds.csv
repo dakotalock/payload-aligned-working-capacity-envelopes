@@ -1,0 +1,17 @@
+architecture,binding_mode,max_mmol_g,benchmark,benchmark_mmol_g,required_site_occupancy
+uncrosslinked_PMA_m,dry_ammonium_carbamate,17.216445,true_air_2023,5.1,0.296228
+uncrosslinked_PMA_m,dry_ammonium_carbamate,17.216445,cyclic_2026,6.57,0.381612
+uncrosslinked_PMA_m,dry_ammonium_carbamate,17.216445,TriH_raw_2025,8.9,0.516948
+uncrosslinked_PMA_m,dry_ammonium_carbamate,17.216445,LiOH_reactive_2025,18.4,1.068746
+uncrosslinked_PMA_m,humid_bicarbonate_or_carbamic_acid,34.432890,true_air_2023,5.1,0.148114
+uncrosslinked_PMA_m,humid_bicarbonate_or_carbamic_acid,34.432890,cyclic_2026,6.57,0.190806
+uncrosslinked_PMA_m,humid_bicarbonate_or_carbamic_acid,34.432890,TriH_raw_2025,8.9,0.258474
+uncrosslinked_PMA_m,humid_bicarbonate_or_carbamic_acid,34.432890,LiOH_reactive_2025,18.4,0.534373
+2molpct_light_bridge,dry_ammonium_carbamate,15.902781,true_air_2023,5.1,0.320699
+2molpct_light_bridge,dry_ammonium_carbamate,15.902781,cyclic_2026,6.57,0.413135
+2molpct_light_bridge,dry_ammonium_carbamate,15.902781,TriH_raw_2025,8.9,0.559651
+2molpct_light_bridge,dry_ammonium_carbamate,15.902781,LiOH_reactive_2025,18.4,1.157030
+2molpct_light_bridge,humid_bicarbonate_or_carbamic_acid,31.805562,true_air_2023,5.1,0.160349
+2molpct_light_bridge,humid_bicarbonate_or_carbamic_acid,31.805562,cyclic_2026,6.57,0.206568
+2molpct_light_bridge,humid_bicarbonate_or_carbamic_acid,31.805562,TriH_raw_2025,8.9,0.279825
+2molpct_light_bridge,humid_bicarbonate_or_carbamic_acid,31.805562,LiOH_reactive_2025,18.4,0.578515

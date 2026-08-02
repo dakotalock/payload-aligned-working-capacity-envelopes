@@ -1,0 +1,19 @@
+name,smiles,capture_nitrogens,dry_co2_per_molecule,physical_form_25c,screening_role,principal_risk
+ammonia,N,1,0.5,gas,upper-density counterexample,volatility and corrosivity
+hydrazine,NN,2,1.0,liquid,unsafe density counterexample,acute toxicity and energetic hazard
+methylamine,CN,1,0.5,gas,volatile amine counterexample,volatility
+ethylenediamine,NCCN,2,1.0,liquid,small-diamine reference,volatility and liquid handling
+1 3-propanediamine,NCCCN,2,1.0,liquid,small-diamine reference,volatility and liquid handling
+piperazine,N1CCNCC1,2,1.0,solid,cyclic-diamine reference,lower gravimetric ceiling
+diethylenetriamine,NCCNCCN,3,1.5,liquid,polyamine reference,viscosity and volatility
+triethylenetetramine,NCCNCCNCCN,4,2.0,liquid,polyamine reference,viscosity and oxidative degradation
+tris(2-aminoethyl)amine,NCCN(CCN)CCN,3,1.5,liquid,branched-polyamine reference,tertiary center adds inactive mass
+tris(aminomethyl)methane,C(CN)(CN)CN,3,1.5,reported solid,compact-star candidate,difficult synthesis and unverified capture phase
+TAME,CC(CN)(CN)CN,3,1.5,liquid,compact-star backup,liquid handling and unverified capture phase
+TAMM,C(CN)(CN)(CN)CN,4,2.0,reported solid,lead neat-phase hypothesis,dense adduct deliquescence and degradation
+TriH,NCc1cc(CN)cc(CN)c1,3,1.5,solid,humid-DAC benchmark,deliquescence and incomplete cyclic release
+spermidine,NCCCNCCCCN,3,1.5,liquid,biogenic-polyamine reference,hygroscopic liquid and oxidation
+spermine,NCCCNCCCCNCCCN,4,2.0,solid or viscous,biogenic-polyamine reference,high mass and oxidation
+guanidine,NC(N)=N,1,1.0,solid,high-basicity reference,strong binding and salt formation
+melamine,NC1=NC(N)=NC(N)=N1,3,1.5,solid,rigid nitrogen-rich reference,amine resonance lowers reactivity
+

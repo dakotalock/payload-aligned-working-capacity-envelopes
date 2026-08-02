@@ -1,0 +1,17 @@
+candidate,state,smiles,co2_count,interpretation
+ethylenediamine,unloaded,NCCN,0,neutral reference molecule
+ethylenediamine,carbamate_1,[NH3+]CCNC(=O)[O-],1,intramolecular ammonium-carbamate surrogate
+piperazine,unloaded,N1CCNCC1,0,neutral reference molecule
+piperazine,carbamate_1,[NH2+]1CCN(C(=O)[O-])CC1,1,intramolecular ammonium-carbamate surrogate
+diethylenetriamine,unloaded,NCCNCCN,0,neutral reference molecule
+diethylenetriamine,carbamate_1,O=C([O-])NCCNCC[NH3+],1,terminal-pair ammonium-carbamate surrogate
+tris(aminomethyl)methane,unloaded,C(CN)(CN)CN,0,neutral reference molecule
+tris(aminomethyl)methane,carbamate_1,C(C[NH3+])(CN)CNC(=O)[O-],1,intramolecular ammonium-carbamate surrogate
+TAME,unloaded,CC(CN)(CN)CN,0,neutral reference molecule
+TAME,carbamate_1,CC(C[NH3+])(CN)CNC(=O)[O-],1,intramolecular ammonium-carbamate surrogate
+TAMM,unloaded,C(CN)(CN)(CN)CN,0,neutral reference molecule
+TAMM,carbamate_1,[NH3+]CC(CN)(CN)CNC(=O)[O-],1,one-pair intramolecular ammonium-carbamate surrogate
+TAMM,carbamate_2,[NH3+]CC(C[NH3+])(CNC(=O)[O-])CNC(=O)[O-],2,two-pair intramolecular ammonium-carbamate surrogate
+TriH,unloaded,NCc1cc(CN)cc(CN)c1,0,neutral humid-DAC benchmark molecule
+TriH,carbamate_1,[NH3+]Cc1cc(CN)cc(CNC(=O)[O-])c1,1,intramolecular ammonium-carbamate surrogate
+

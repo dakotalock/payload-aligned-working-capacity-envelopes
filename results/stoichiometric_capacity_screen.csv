@@ -1,0 +1,13 @@
+candidate,mechanism,mmol_CO2_per_g_upper_bound,g_CO2_per_g_upper_bound,status,fatal_or_unresolved_gate
+LiH,reductive fixation to formate,125.817816,5.537179,known chemistry,sacrificial high-exergy reductant
+MgH2,reductive fixation to formate,75.984955,3.344060,known chemistry,sacrificial high-exergy reductant
+Be3N2,hydrolysis/carbonation,54.495319,2.398312,screen only,beryllium toxicity
+Li3N,hydrolysis/carbonation loop,43.070032,1.895491,known,high regeneration burden
+BeO,carbonate formation,39.982088,1.759592,known,acute toxicity
+poly(methyleneimine) ideal humid limit,one bicarbonate per amine,34.432890,1.515374,hypothetical screen,"synthesis, stability, and prior art unresolved"
+Li2O,carbonate formation,33.468322,1.472924,known,
+Mg3N2,hydrolysis/carbonation,29.723865,1.308132,known chemistry,high regeneration burden
+MgO,carbonate formation,24.811433,1.091939,known,
+PVAm ideal humid limit,one bicarbonate per amine,23.218556,1.021837,upper bound,equilibrium/transport unrealized
+LiOH,carbonate formation,20.879442,0.918894,known,
+PVAm ideal dry limit,carbamate pair,11.609278,0.510919,upper bound,equilibrium/transport unrealized

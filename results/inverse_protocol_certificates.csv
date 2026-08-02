@@ -1,0 +1,4 @@
+case,target_mmol_g,ceiling_mmol_g,interpretation,target_fraction_of_ceiling,minimum_log_likelihood_oscillation,minimum_likelihood_ratio_range
+TriH reported humid uptake relative to reported ceiling,8.9,9.14,inverse equilibrium endpoint contrast; not a released-capacity claim,0.973741794310722,8.639415740549243,5650.0277777777565
+"TAMM prospective target, ideal neat ceiling",9.8,15.127334336779846,hypothetical design threshold only,0.6478339,3.086227954509658,21.894335590022667
+"TAMM prospective target, 95% recovery and 90% retention",9.8,12.933870857946768,hypothetical durability-adjusted threshold only,0.7577004678362572,3.963173968752375,52.62408837185598

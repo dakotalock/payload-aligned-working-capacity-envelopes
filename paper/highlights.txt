@@ -1,0 +1,5 @@
+- Exact finite-state working-payload envelope reduces to aligned state pairs.
+- Polytopally constrained baselines reduce exactly to vertices and edges.
+- Protocol-set uncertainty reduces to finite support-function evaluations.
+- Global protocol width can be arbitrarily looser than payload-aware bounds.
+- The framework excludes state models; it does not certify material performance.

@@ -1,0 +1,17 @@
+candidate,formula,dry_carbamate_limit_mmol_g,humid_monovalent_limit_mmol_g,benchmark,benchmark_mmol_g,dry_utilization_needed,humid_utilization_needed,readiness,prior_CO2_use
+TriH,C9H15N3,9.077705,18.155410,true_air_2023,5.1,0.561816,0.280908,experimentally demonstrated crystalline phase changer,8.9 mmol/g humid DAC benchmark
+TriH,C9H15N3,9.077705,18.155410,cyclic_2026,6.57,0.723751,0.361876,experimentally demonstrated crystalline phase changer,8.9 mmol/g humid DAC benchmark
+TriH,C9H15N3,9.077705,18.155410,TriH_raw_2025,8.9,0.980424,0.490212,experimentally demonstrated crystalline phase changer,8.9 mmol/g humid DAC benchmark
+TriH,C9H15N3,9.077705,18.155410,LiOH_reactive_2025,18.4,2.026944,1.013472,experimentally demonstrated crystalline phase changer,8.9 mmol/g humid DAC benchmark
+"1,1,1-tris(aminomethyl)ethane (TAME)",C5H15N3,12.799072,25.598143,true_air_2023,5.1,0.398466,0.199233,known liquid; improved 70% synthesis published in 2025,no quantitative DAC use located
+"1,1,1-tris(aminomethyl)ethane (TAME)",C5H15N3,12.799072,25.598143,cyclic_2026,6.57,0.513318,0.256659,known liquid; improved 70% synthesis published in 2025,no quantitative DAC use located
+"1,1,1-tris(aminomethyl)ethane (TAME)",C5H15N3,12.799072,25.598143,TriH_raw_2025,8.9,0.695363,0.347681,known liquid; improved 70% synthesis published in 2025,no quantitative DAC use located
+"1,1,1-tris(aminomethyl)ethane (TAME)",C5H15N3,12.799072,25.598143,LiOH_reactive_2025,18.4,1.437604,0.718802,known liquid; improved 70% synthesis published in 2025,no quantitative DAC use located
+tetrakis(aminomethyl)methane (TAMM),C5H16N4,15.127334,30.254669,true_air_2023,5.1,0.337138,0.168569,known tetramine; scalable routes and salts reported,impregnated silica tested under concentrated CO2; neat DAC phase not located
+tetrakis(aminomethyl)methane (TAMM),C5H16N4,15.127334,30.254669,cyclic_2026,6.57,0.434313,0.217157,known tetramine; scalable routes and salts reported,impregnated silica tested under concentrated CO2; neat DAC phase not located
+tetrakis(aminomethyl)methane (TAMM),C5H16N4,15.127334,30.254669,TriH_raw_2025,8.9,0.588339,0.294169,known tetramine; scalable routes and salts reported,impregnated silica tested under concentrated CO2; neat DAC phase not located
+tetrakis(aminomethyl)methane (TAMM),C5H16N4,15.127334,30.254669,LiOH_reactive_2025,18.4,1.216341,0.608171,known tetramine; scalable routes and salts reported,impregnated silica tested under concentrated CO2; neat DAC phase not located
+tris(aminomethyl)methane,C4H13N3,14.539251,29.078502,true_air_2023,5.1,0.350775,0.175387,known but difficult multistep synthesis,no quantitative DAC use located
+tris(aminomethyl)methane,C4H13N3,14.539251,29.078502,cyclic_2026,6.57,0.451880,0.225940,known but difficult multistep synthesis,no quantitative DAC use located
+tris(aminomethyl)methane,C4H13N3,14.539251,29.078502,TriH_raw_2025,8.9,0.612136,0.306068,known but difficult multistep synthesis,no quantitative DAC use located
+tris(aminomethyl)methane,C4H13N3,14.539251,29.078502,LiOH_reactive_2025,18.4,1.265540,0.632770,known but difficult multistep synthesis,no quantitative DAC use located

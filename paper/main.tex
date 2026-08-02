@@ -1,0 +1,1128 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  citecolor=blue!55!black,
+  urlcolor=blue!55!black,
+  pdftitle={Exact Payload-Aligned Working-Capacity Envelopes for Finite-State Exponential-Tilt Adsorption Models},
+  pdfauthor={Dakota Rain Lock}
+}
+\urlstyle{same}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\artanh}{\operatorname{artanh}}
+\newcommand{\pos}[1]{[#1]_{+}}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\title{Exact Payload-Aligned Working-Capacity Envelopes for\\
+Finite-State Exponential-Tilt Adsorption Models}
+\author{Dakota Rain Lock\\
+Independent Researcher, Denver, Colorado, USA\\
+\small Correspondence: \href{mailto:dakota.lock@westernalum.org}{dakota.lock@westernalum.org}}
+\date{August 2, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Working capacity is controlled jointly by the carbon carried by each sorbent
+state and by how strongly an operating protocol redistributes probability
+among those states.  Existing likelihood-ratio bounds retain only the range
+of the payload and the largest protocol-score separation; consequently, they
+can be loose when the most strongly separated states do not carry different
+amounts of carbon.  We consider a declared finite state set with baseline
+weights $q_i$, state payloads $c_i$, and endpoint protocol scores $a_i$, for
+which the second endpoint is the exponential tilt
+$p_i=q_i e^{a_i}/\sum_j q_j e^{a_j}$.  We prove the exact identity
+\[
+ \max_{q\in\Delta_N} \sum_i (p_i-q_i)c_i
+ =\max\!\left(\{0\}\cup
+ \left\{(c_i-c_j)\tanh\!\left(\frac{a_i-a_j}{4}\right):
+ 1\le i,j\le N\right\}\right).
+\]
+An optimizer on the closed probability simplex uses at most two states.
+The identity yields an exact one-skeleton reduction for polytopally constrained
+baseline weights, a support-function exclusion formula over compact protocol
+sets, inverse necessary conditions for a target capacity, and a
+transparent separation between protocol width and payload alignment.  We
+also give an exact attenuation factor for a separately declared scalar
+first-order two-leg cycle.  Counterexamples show that a large protocol width,
+a large stoichiometric ceiling, or favorable isolated-molecule energetics do
+not provide a positive material certificate.  The results are exclusion and
+inverse-design tools for finite equilibrium state models; they do not predict
+a new sorbent or establish experimental record performance.
+\end{abstract}
+
+\noindent\textbf{Keywords:} adsorption working capacity; exponential tilt;
+carbon capture; Hilbert projective metric; protocol uncertainty; finite-state
+model
+
+\medskip
+\noindent\textbf{MSC 2020:} 90C26; 60E15; 80A30
+
+\section{Introduction}
+
+Claims that one carbon-capture material ``holds more carbon'' than another
+are not meaningful until the material denominator, gas composition,
+temperature, humidity, endpoint definition, regeneration protocol, cycle
+number, and retained-versus-released carbon accounting are fixed.  Modern
+direct-air-capture studies accordingly emphasize protocol-specific metrics
+and complete reporting rather than a universal capacity leaderboard
+\cite{McDannald2025,Siderius2025}.  The mathematical problem remains useful:
+given a declared set of sorbent states and a declared endpoint perturbation,
+what working payload is even compatible with that state model?
+
+For a homogeneous two-state Langmuir model, optimized delivery or working
+capacity has a classical hyperbolic-tangent form
+\cite{Matranga1992,BhatiaMyers2006,Simon2014}.  More generally, a bounded
+endpoint likelihood-ratio oscillation controls total variation through a
+sharp $\tanh(\Delta/4)$ inequality.  This structure belongs to the established
+theory of Hilbert's projective metric and likelihood-ratio robustness
+\cite{Birkhoff1957,Bushell1973Hilbert,Reeb2011,Wasserman1993}.
+Posterior-expectation optimization and denominator linearization are likewise
+established in robust Bayes and fractional programming
+\cite{Lavine1991,LavineWassermanWolpert1991,Cozman1999,CharnesCooper1962,Dinkelbach1967}.
+Applied directly to a payload $c_i\in[c_{\min},c_{\max}]$, it gives
+\[
+ \left|\E_p c-\E_qc\right|
+ \le (c_{\max}-c_{\min})
+ \tanh\!\left(\frac{\osc_i\log(p_i/q_i)}{4}\right).
+\]
+This range-only bound ignores a chemically important fact: the states with
+the largest protocol-score separation may carry the same carbon payload.
+
+The principal contribution of this paper is an exact finite-state refinement
+that retains the alignment between payload and protocol response.  The main
+identity is a maximum over pairs of states, and the maximizing baseline is
+supported on an aligned pair.  It therefore converts a global protocol width
+into a payload-resolved certificate without solving a nonlinear optimization
+problem.  For log-activity protocols, the formula becomes a pairwise
+stoichiometric bound; for a compact uncertainty set, it becomes a finite
+collection of support-function evaluations.  These results use familiar
+convex and projective-metric ideas, but no checked source in the documented
+audit states the exact payload-resolved identity or its protocol-set exclusion
+specialization.  We therefore describe that formulation as provisionally
+novel, pending specialist review, rather than claiming priority.
+
+The paper makes four deliberately limited contributions.
+\begin{enumerate}[label=(\roman*)]
+\item It proves the exact payload-aligned envelope for an arbitrary finite
+      exponential tilt and identifies a two-state optimizer.
+\item It derives an exact one-skeleton algorithm for polytopally constrained
+      baselines, multicomponent and protocol-set corollaries, and an inverse
+      target condition.
+\item It shows by explicit counterexample that the classical range-only bound
+      can be arbitrarily less informative when protocol extremes and carbon
+      extremes are misaligned.
+\item Under an additional scalar affine-relaxation model, it derives the exact
+      periodic two-leg attenuation multiplying the equilibrium envelope.
+\end{enumerate}
+
+The claim boundary is equally important.  The finite state set is declared,
+not discovered.  The baseline weights are optimized, not inferred for a real
+solid.  The model does not establish phase existence, finite-rate access,
+transport, recovery, stability, or cycling.  Molecular stoichiometry can
+exclude a target but cannot certify it.  No computationally discovered
+record material is claimed.
+
+\section{Finite endpoint-state model}
+\label{sec:model}
+
+Let $\mathcal S=\{1,\ldots,N\}$ be a finite set of states.  A state may
+represent a binding occupancy, hydration/protonation state, polymorph,
+cooperative phase, or a deliberately coarse combination of these.  The
+state construction is part of the model and must be justified independently.
+For a chemical exclusion claim, it must exhaust every endpoint state carrying
+relevant probability or carbon; an omitted accessible high-payload state can
+invalidate the exclusion.
+
+\begin{definition}[Payload]
+The scalar $c_i\in\R$ is the carbon payload assigned to state $i$ in a fixed
+accounting convention.  It may be carbon occupancy or a certified releasable
+payload.  If degradation or release depends on the path rather than the
+endpoint state, the state space must be enlarged; otherwise the present model
+does not apply.
+\end{definition}
+
+Let $q=(q_1,\ldots,q_N)$ lie in the closed probability simplex
+\[
+ \Delta_N=\{q_i\ge 0:\ \textstyle\sum_iq_i=1\}.
+\]
+For a vector of dimensionless protocol scores $a=(a_1,\ldots,a_N)$, define
+the exponential tilt
+\begin{equation}
+ p_i=\frac{q_i e^{a_i}}{\sum_jq_je^{a_j}}.
+ \label{eq:tilt}
+\end{equation}
+The signed endpoint working payload is
+\begin{equation}
+ W(q;a,c)=\sum_i(p_i-q_i)c_i.
+ \label{eq:working}
+\end{equation}
+Writing $r_i=e^{a_i}$ and taking expectations under $q$ gives the equivalent
+covariance form
+\begin{equation}
+ W(q;a,c)=\frac{\operatorname{Cov}_q(c,r)}{\E_q r}.
+ \label{eq:covariance-form}
+\end{equation}
+Thus the sign is governed by the classical pairwise covariance alignment of
+$c$ and $r$; what remains to optimize is the normalized covariance over the
+baseline law.  Covariance range inequalities are established background
+\cite{Gruss1935}.
+Adding a constant to all $a_i$ leaves $p$ and $W$ unchanged.  Adding a
+constant to all $c_i$ likewise leaves $W$ unchanged.
+
+At fixed temperature, a common finite-state equilibrium model has unnormalized
+weights
+\begin{equation}
+ \widetilde w_x(i)=b_i\exp(s_i\mathbin\cdot x),
+ \qquad b_i>0,
+ \label{eq:binding}
+\end{equation}
+where $x$ collects log activities or other dimensionless fields and $s_i$ is
+the corresponding stoichiometric vector.  For endpoints $x_r$ and $x_a$,
+\cref{eq:tilt} holds with $q=P_{x_r}$ and
+\begin{equation}
+ a_i=s_i\mathbin\cdot\Delta x,
+ \qquad \Delta x=x_a-x_r.
+ \label{eq:score}
+\end{equation}
+When temperature or the Hamiltonian changes, $a_i$ must instead be the full
+difference of reduced state potentials.  Stoichiometric log-activity terms
+alone are then insufficient.  Activities and fugacities also require fixed,
+declared standard states so that every score is dimensionless.
+
+The closed simplex permits absent states and makes the exact optimum attained.
+For a physical equilibrium with finite positive state free energies one often
+has $q_i>0$ for every declared state.  In that open simplex, the same formula
+below is generally a supremum approached by vanishing weights; it need not be
+attained.
+
+\section{The classical range-only envelope}
+\label{sec:classical}
+
+We first state the established coarse bound in the notation used here.
+
+\begin{proposition}[Sharp range-only bound]
+\label{prop:coarse}
+Let $p$ and $q$ have common positive support, let
+$c_i\in[c_{\min},c_{\max}]$, and put
+\[
+ \Omega=\max_i\log\frac{p_i}{q_i}
+       -\min_i\log\frac{p_i}{q_i}.
+\]
+Then
+\begin{equation}
+ |\E_pc-\E_qc|
+ \le (c_{\max}-c_{\min})\tanh(\Omega/4).
+ \label{eq:coarse}
+\end{equation}
+The constant is sharp for every $\Omega\ge0$.
+\end{proposition}
+
+\begin{proof}
+Write $R_i=p_i/q_i$ and let $\alpha=\min_iR_i$ and
+$\beta=\max_iR_i$.  Since $\E_qR=1$, $0<\alpha\le1\le\beta$.
+If $\Omega=0$, then $R$ is constant and its mean forces $R_i=1$, so $p=q$
+and the result follows.  Assume henceforth that $\Omega>0$.
+For fixed $\alpha,\beta$ and mean one, convexity of $|R-1|$ places the
+maximum mean absolute deviation on the endpoints, yielding
+\[
+ \TV(p,q)=\frac12\E_q|R-1|
+ \le\frac{(1-\alpha)(\beta-1)}{\beta-\alpha}.
+\]
+With $\beta=e^\Omega\alpha$, the right-hand side is maximized at
+$\alpha=e^{-\Omega/2}$ and equals $\tanh(\Omega/4)$.  Rescaling the
+payload into $[0,1]$ and using the variational characterization of total
+variation proves \cref{eq:coarse}.  Two states with likelihood ratios
+$e^{-\Omega/2}$ and $e^{\Omega/2}$ and endpoint payloads
+$c_{\min},c_{\max}$ attain equality.
+\end{proof}
+
+For \cref{eq:tilt}, the normalization constant cancels from the oscillation.
+If $q$ has full support, then
+$\Omega=\max_i a_i-\min_i a_i$.  On the closed-simplex boundary the
+likelihood-ratio oscillation is taken over $\supp q$ and is no larger than
+that global score range.  Proposition~\ref{prop:coarse} is useful when only
+payload and score ranges are known.  It is not the exact answer when the
+payload and score orderings differ.
+
+\section{Exact payload-aligned envelope}
+\label{sec:main}
+
+\begin{theorem}[Payload-aligned exponential-tilt envelope]
+\label{thm:main}
+Let $N\ge1$.  For fixed vectors $a,c\in\R^N$, let $p$ be defined from
+$q\in\Delta_N$ by \cref{eq:tilt}.  Then
+\begin{equation}
+ \boxed{
+ \max_{q\in\Delta_N} W(q;a,c)
+ =\max\!\left(\{0\}\cup
+ \left\{(c_i-c_j)\tanh\!\left(\frac{a_i-a_j}{4}\right):
+ 1\le i,j\le N\right\}\right).}
+ \label{eq:main}
+\end{equation}
+There exists an optimizer supported on at most two states.  If $q_i>0$ is
+required for every $i$, the right-hand side is the supremum; it is attained
+only when a full-support optimizer exists.  A genuine two-state model is the
+clean full-support attaining case for a positive optimum; with additional
+nonoptimizing states the displayed boundary optimizer normally makes the
+value only a supremum.
+If an aligned pair $(i,j)$ with $a_i>a_j$ attains a positive maximum, one
+such optimizer is
+\begin{equation}
+ q_i^*=\frac{e^{a_j/2}}{e^{a_i/2}+e^{a_j/2}},\qquad
+ q_j^*=\frac{e^{a_i/2}}{e^{a_i/2}+e^{a_j/2}},\qquad
+ q_k^*=0\quad(k\ne i,j).
+ \label{eq:optimizer}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Put $r_i=e^{a_i}>0$ and $m(q)=\sum_iq_ir_i$.  Substitution into
+\cref{eq:working} gives
+\begin{equation}
+ W(q)=\frac{\sum_iq_ic_ir_i}{m(q)}-\sum_iq_ic_i.
+ \label{eq:ratio-objective}
+\end{equation}
+Because $\Delta_N$ is compact and the denominator is positive, a maximizer
+$q^*$ exists.  Fix $m=m(q^*)$ and consider the compact polytope
+\begin{equation}
+ \mathcal Q_m=\left\{q\in\Delta_N:\ \sum_iq_ir_i=m\right\}.
+ \label{eq:fixed-denom-polytope}
+\end{equation}
+On $\mathcal Q_m$, expression \cref{eq:ratio-objective} is linear in $q$.
+It therefore has an optimizer at an extreme point of $\mathcal Q_m$.
+
+Every such extreme point has support on at most two states.  On any proposed
+support of size at least three, the matrix whose rows are $(1,\ldots,1)$ and
+the corresponding $(r_i)$ has rank at most two.  Its nullspace therefore
+contains a nonzero supported perturbation preserving both equalities.  Small
+positive and negative multiples preserve nonnegativity, contradicting
+extremality.  This argument also covers repeated scores; if the second
+constraint is redundant on a support, the rank is smaller and the
+contradiction is stronger.  Thus an optimizer of the original problem can be
+chosen with support no larger than two.
+This finite-dimensional argument is included for self-containment; the broader
+extreme-point theory of moment sets is classical \cite{Winkler1988}.
+
+For a pair $i,j$, set $q_i=t$, $q_j=1-t$.  Direct calculation gives
+\begin{equation}
+ W_{ij}(t)=
+ (c_i-c_j)\frac{t(1-t)(r_i-r_j)}{tr_i+(1-t)r_j}.
+ \label{eq:two-state}
+\end{equation}
+If $(c_i-c_j)(r_i-r_j)\le0$, its maximum on $[0,1]$ is zero, attained at an
+endpoint.  Otherwise the unique interior stationary point is
+\begin{equation}
+ t_* =\frac{\sqrt{r_j}}{\sqrt{r_i}+\sqrt{r_j}},
+ \label{eq:tstar}
+\end{equation}
+and it is the maximum.  At that point,
+\begin{align}
+ W_{ij}(t_*)
+ &=|c_i-c_j|
+   \frac{|\sqrt{r_i}-\sqrt{r_j}|}{\sqrt{r_i}+\sqrt{r_j}}\\
+ &=|c_i-c_j|\tanh\!\left(\frac{|a_i-a_j|}{4}\right).
+\end{align}
+Because $r_i-r_j$ has the sign of $a_i-a_j$, precisely the aligned pairs
+contribute positively.  Taking the maximum over pairs and including the
+zero value supplied by a one-state support proves \cref{eq:main};
+\cref{eq:tstar} gives the optimizer displayed in \cref{eq:optimizer}.
+\end{proof}
+
+\begin{remark}[Orientation]
+The theorem gives the maximum signed change from $q$ to its tilt $p$.
+Reversing the endpoint order replaces $a$ by $-a$ and exchanges which pairs
+are aligned.  An absolute working-capacity bound is obtained by taking the
+larger result for $a$ and $-a$.
+\end{remark}
+
+\begin{remark}[What is optimized]
+The free optimization over $q$ is an upper envelope over baseline state
+weights, equivalently over undeclared free-energy offsets.  A fixed material
+has a fixed $q$ and generally lies below the envelope.  Equality therefore
+certifies sharpness of the mathematical class, not realizability of an
+optimizing chemistry.
+\end{remark}
+
+\subsection{A measured-baseline neighborhood}
+
+The class envelope intentionally removes material-specific baseline weights.
+When a baseline estimate is available, a local certificate can be tighter.
+Let $T_aq$ denote the tilt in \cref{eq:tilt}, let
+$C=\max_i c_i-\min_i c_i$, and put
+$\kappa=e^{\max_i a_i-\min_i a_i}$.
+
+\begin{proposition}[Baseline-neighborhood upper bound]
+\label{prop:baseline-neighborhood}
+Fix $q^0\in\Delta_N$.  If $q\in\Delta_N$ satisfies
+$\|q-q^0\|_1\le\delta$, then
+\begin{equation}
+ |W(q;a,c)-W(q^0;a,c)|\le C(\kappa+\tfrac12)\delta.
+ \label{eq:baseline-neighborhood}
+\end{equation}
+Consequently,
+$W(q^0;a,c)+C(\kappa+\tfrac12)\delta$ is a one-sided upper bound, and the
+smaller of that quantity and the class envelope \cref{eq:main} is a certified
+upper bound over the neighborhood.
+\end{proposition}
+
+\begin{proof}
+After a common shift, assume $0\le c_i\le C$.  Put $r_i=e^{a_i}$,
+$m=r\cdot q$, and $m_0=r\cdot q^0$.  With
+$r_{\min}=\min_i r_i$ and $r_{\max}=\max_i r_i$, direct addition and
+subtraction gives
+\begin{align*}
+ \|T_aq-T_aq^0\|_1
+ &\le \frac{r_{\max}}{m}\|q-q^0\|_1
+ +\left|\frac1m-\frac1{m_0}\right|m_0\\
+ &\le 2\frac{r_{\max}}{r_{\min}}\|q-q^0\|_1
+ =2\kappa\|q-q^0\|_1.
+\end{align*}
+The expectation of a variable in $[0,C]$ changes by at most $C/2$ times
+the $\ell^1$ distance.  Applying this once to the tilted distributions and
+once to the baselines yields
+\[
+ |W(q)-W(q^0)|\le C\kappa\|q-q^0\|_1+\frac C2\|q-q^0\|_1,
+\]
+which proves the claim.
+\end{proof}
+
+The factor in \cref{eq:baseline-neighborhood} is conservative and becomes
+large for severe tilts.  Its purpose is not to replace material-specific
+inference but to show how measured baseline uncertainty can be incorporated
+without treating all free-energy offsets as freely tunable.
+
+\subsection{Exact optimization over a polytopal baseline class}
+
+Componentwise population bounds, mixture constraints, or a confidence region
+for measured endpoint fractions can define a compact polytope
+$Q\subset\Delta_N$.  The unrestricted pair formula need not remain exact on
+$Q$, but denominator fixing still gives a finite exact reduction.
+
+\begin{theorem}[One-skeleton reduction]
+\label{thm:polytope}
+Let $Q\subset\Delta_N$ be a nonempty compact polytope.  For fixed finite
+$a,c$, the maximum of $W(q;a,c)$ over $Q$ is attained on the one-skeleton of
+$Q$: at a vertex or at a point on an edge.
+
+More explicitly, let an edge have endpoints $u,v$ and set
+$q(t)=u+t(v-u)$ for $0\le t\le1$.  With $r_i=e^{a_i}$, define
+\begin{align*}
+ \alpha&=\sum_i u_i c_i r_i,&
+ \beta&=\sum_i(v_i-u_i)c_i r_i,\\
+ \gamma&=\sum_i u_i r_i,&
+ \delta&=\sum_i(v_i-u_i)r_i,\\
+ \eta&=\sum_i u_i c_i,&
+ \phi&=\sum_i(v_i-u_i)c_i.
+\end{align*}
+Then
+\begin{equation}
+ W(q(t))=\frac{\alpha+\beta t}{\gamma+\delta t}-(\eta+\phi t).
+ \label{eq:edge-objective}
+\end{equation}
+Besides $t=0,1$, an edge has at most one isolated interior candidate.  When
+$\delta\phi\ne0$ and
+$K=(\beta\gamma-\alpha\delta)/\phi>0$, it is
+\begin{equation}
+ t_*^{Q}=\frac{\sqrt K-\gamma}{\delta},
+ \label{eq:edge-critical}
+\end{equation}
+provided $0<t_*^{Q}<1$.  Evaluating \cref{eq:edge-objective} at all vertices
+and admissible candidates \cref{eq:edge-critical} gives the exact constrained
+maximum.
+\end{theorem}
+
+\begin{proof}
+Choose a maximizer $q^*\in Q$, which exists by compactness.  Fix
+$m=r\cdot q^*$ and maximize the linear expression
+\[
+ \sum_iq_ic_i(r_i/m-1)
+\]
+on the slice $Q\cap\{q:r\cdot q=m\}$.  Choose an extreme optimizer $\widehat
+q$ of that slice, and let $F$ be the minimal face of $Q$ containing
+$\widehat q$.  The point $\widehat q$ lies in the relative interior of $F$.
+If $\dim F\ge2$, the tangent space of $F$ contains a nonzero direction $d$
+with $r\cdot d=0$.  Sufficiently small positive and negative displacements
+along $d$ remain in $F$ and in the slice, contradicting extremality of
+$\widehat q$.  Hence $\dim F\le1$, so $\widehat q$ lies at a vertex or on an
+edge of $Q$.
+
+On an edge, substitution gives \cref{eq:edge-objective}, whose derivative is
+\[
+ \frac{\beta\gamma-\alpha\delta}{(\gamma+\delta t)^2}-\phi.
+\]
+Because $\gamma+\delta t=r\cdot q(t)>0$, there is at most one isolated root
+in $[0,1]$, and it has the form \cref{eq:edge-critical}.  If $\delta=0$ or
+$\phi=0$, the derivative has no isolated interior zero unless the objective
+is constant, in which case the endpoints suffice.  Finite enumeration of all
+edges and vertices is therefore exact.
+\end{proof}
+
+For a simplex, its edges join every pair of pure states and
+Theorem~\ref{thm:polytope} reduces to Theorem~\ref{thm:main}.  For a measured
+polytope it keeps the experimentally allowed baseline mixtures fixed rather
+than optimizing over all undeclared free-energy offsets.  The theorem assumes
+that a vertex--edge representation of $Q$ is available; generating that
+representation can itself be expensive in high dimension.
+
+\subsection{Strict improvement over a global protocol width}
+
+Let $C=\max_i c_i-\min_i c_i$ and
+$D=\max_i a_i-\min_i a_i$.  Every term in \cref{eq:main} is no larger than
+$C\tanh(D/4)$, so the payload-aware bound is always at least as tight as
+\cref{eq:coarse}.  The improvement can be arbitrarily large.
+
+\begin{proposition}[Misaligned protocol extremes]
+\label{prop:arbitrarily-loose}
+For every $C>0$ and $M>\varepsilon>0$, consider three states
+\[
+ (c_1,a_1)=(0,0),\qquad
+ (c_2,a_2)=(C,\varepsilon),\qquad
+ (c_3,a_3)=(0,M),
+\]
+The range-only bound is
+$C\tanh(M/4)$, whereas the exact positive envelope is
+$C\tanh(\varepsilon/4)$.  Hence the ratio of the exact bound to the coarse
+bound tends to zero as $M\to\infty$ and $\varepsilon\downarrow0$.
+\end{proposition}
+
+\begin{proof}
+The only positively aligned payload-changing pair is states 2 and 1.  States
+2 and 3 are oppositely ordered in payload and score, while states 1 and 3
+have equal payload.  Theorem~\ref{thm:main} gives the exact expression.
+The limiting statement follows from continuity and the limits of $\tanh$.
+\end{proof}
+
+This abstract example isolates the practical distinction.  Interpreted
+hypothetically, a humidity-sensitive empty state can dominate the global
+protocol width without increasing positive signed carbon working capacity;
+the displayed stoichiometries are not asserted to describe a measured
+material.
+
+\section{Multicomponent protocols and protocol-set exclusion}
+\label{sec:robust}
+
+Let each state have a vector $s_i\in\R^d$, and let a fixed-temperature
+protocol change be $v=\Delta x\in\R^d$, so $a_i=s_i\cdot v$.
+
+\begin{corollary}[Pairwise stoichiometric envelope]
+\label{cor:stoich}
+For the equilibrium family \cref{eq:binding},
+\begin{equation}
+ W\le
+ \max\!\left\{0,
+ \max_{\substack{i,j\\(c_i-c_j)(s_i-s_j)\cdot v>0}}
+ |c_i-c_j|\tanh\!\left(
+ \frac{|(s_i-s_j)\cdot v|}{4}
+ \right)\right\}.
+ \label{eq:stoich-envelope}
+\end{equation}
+The expression is the supremum over positive base weights $b_i>0$ and the
+maximum over their closed-simplex closure.  A specified material with fixed
+base weights need not attain it.
+\end{corollary}
+
+\begin{proof}
+Apply Theorem~\ref{thm:main} with $a_i=s_i\cdot v$.
+\end{proof}
+
+For a nonempty compact uncertainty set $U\subset\R^d$, define its support
+function $h_U(d)=\max_{v\in U}d\cdot v$.
+
+\begin{theorem}[Exact protocol-set exclusion envelope]
+\label{thm:robust}
+Under the hypotheses of Corollary~\ref{cor:stoich},
+\begin{equation}
+ \boxed{
+ \sup_{v\in U}\max_{q\in\Delta_N}W(q;v)
+ =\max\!\left\{0,
+ \max_{i,j:c_i>c_j}
+ (c_i-c_j)\tanh\!\left(
+ \frac{\pos{h_U(s_i-s_j)}}{4}
+ \right)\right\}.}
+ \label{eq:robust}
+\end{equation}
+If $U=\{u+z:|z_k|\le\rho_k\}$ is an axis-aligned box, then
+\begin{equation}
+ h_U(d)=d\cdot u+\sum_{k=1}^d\rho_k|d_k|.
+ \label{eq:box-support}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For an ordered pair with $c_i>c_j$, its positive contribution is monotone in
+$\pos{(s_i-s_j)\cdot v}$.  Compactness of $U$ gives an attained maximum,
+and finiteness of the pair set permits interchange of the two maxima.  This
+gives \cref{eq:robust}.  Formula \cref{eq:box-support} follows by maximizing
+each independent coordinate contribution over its interval.
+\end{proof}
+
+Theorem~\ref{thm:robust} is an exact union upper envelope within the declared
+state model.  It is useful for uniform exclusion: if its right-hand side lies
+below a target, then no admissible protocol and no baseline distribution in
+the declared class can reach that target.  The reverse is only a non-exclusion
+statement, because the maximizing weights and state pair may not correspond
+to a realizable material.  The formula is not a robust
+performance guarantee, which would require a least-favorable-protocol
+quantifier such as an infimum over $U$.
+
+\section{Inverse protocol certificates}
+\label{sec:inverse}
+
+\begin{corollary}[Pairwise target condition]
+\label{cor:inverse}
+Let $B>0$.  A necessary and, over freely selectable baseline weights on the
+closed simplex, sufficient condition for $W\ge B$ is the existence of an
+ordered pair with $c_i-c_j>B$ and
+\begin{equation}
+ (s_i-s_j)\cdot v
+ \ge 4\artanh\!\left(\frac{B}{c_i-c_j}\right).
+ \label{eq:inverse}
+\end{equation}
+For a fixed pair with payload gap $C_{ij}>B$, the corresponding minimum
+likelihood-ratio range is
+\begin{equation}
+ \exp\!\left[4\artanh(B/C_{ij})\right]
+ =\left(\frac{1+B/C_{ij}}{1-B/C_{ij}}\right)^2.
+ \label{eq:odds}
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{thm:main} reaches $B$ if and only if at least one aligned pair
+does.  Since $\tanh$ is strictly increasing, inversion gives
+\cref{eq:inverse}; exponentiation and the identity
+$e^{2\artanh x}=(1+x)/(1-x)$ give \cref{eq:odds}.
+\end{proof}
+
+Equation \cref{eq:inverse} quantifies a severe near-ceiling requirement.  If
+$B/C_{ij}\uparrow1$, the necessary score separation diverges.  This is a
+property of the finite equilibrium envelope, not an assertion that a real
+material follows a two-state mechanism.
+
+\section{A separately declared finite-cycle model}
+\label{sec:cycle}
+
+The equilibrium envelope does not establish that endpoints are reached in a
+finite experiment.  A limited kinetic corollary is available if the expected
+payload itself obeys a scalar affine relaxation on each leg.  This is an
+additional model, not a consequence of the finite-state equilibrium law.
+
+Let $x_0$ be the expected payload immediately after regeneration and $x_1$
+immediately after adsorption.  Suppose
+\begin{align}
+ x_1&=\theta_a+(x_0-\theta_a)e^{-k_at_a},\label{eq:ads-leg}\\
+ x_0^+&=\theta_r+(x_1-\theta_r)e^{-k_rt_r},\label{eq:reg-leg}
+\end{align}
+with $k_a,k_r,t_a,t_r\ge0$.  At periodic steady state $x_0^+=x_0$.
+
+\begin{proposition}[Exact scalar cycle attenuation]
+\label{prop:cycle}
+If $k_at_a+k_rt_r>0$, the unique periodic swing is
+\begin{equation}
+ x_1-x_0=(\theta_a-\theta_r)F_{\rm cyc},
+ \qquad
+ F_{\rm cyc}=
+ \frac{(1-e^{-k_at_a})(1-e^{-k_rt_r})}
+ {1-e^{-k_at_a-k_rt_r}}.
+ \label{eq:cycle-factor}
+\end{equation}
+Moreover $0\le F_{\rm cyc}\le1$, and $F_{\rm cyc}=0$ if either leg has zero
+exposure.  Consequently, when $\theta_a-\theta_r$ is bounded by
+Theorem~\ref{thm:main},
+\begin{equation}
+ W_{\rm cyc}\le F_{\rm cyc}
+ \max\!\left(\{0\}\cup
+ \left\{(c_i-c_j)\tanh\!\left(\frac{a_i-a_j}{4}\right):
+ 1\le i,j\le N\right\}\right).
+ \label{eq:joint}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Put $A=e^{-k_at_a}$ and $R=e^{-k_rt_r}$.  Solving the two affine equations
+$x_1=\theta_a+(x_0-\theta_a)A$ and
+$x_0=\theta_r+(x_1-\theta_r)R$ gives
+\[
+ x_1-x_0=(\theta_a-\theta_r)\frac{(1-A)(1-R)}{1-AR}.
+\]
+The factor is nonnegative.  Since
+$(1-A)(1-R)\le1-AR$ for $A,R\in[0,1]$, it is no larger than one.  The
+zero-exposure cases follow directly, and \cref{eq:joint} follows by
+multiplication of the equilibrium bound.
+\end{proof}
+
+This result does not extend without further work to arbitrary multistate
+Markov kinetics, diffusion, hysteresis, nucleation, or degradation.  In those
+settings the expected payload need not relax as a closed scalar variable.
+
+\begin{figure}[t]
+ \centering
+ \includegraphics[width=0.67\linewidth]{figures/finite_cycle_attenuation.pdf}
+ \caption{The exact scalar periodic-cycle attenuation
+ $F_{\rm cyc}$ versus dimensionless adsorption and regeneration exposures.
+ The plot illustrates Proposition~\ref{prop:cycle}; it is not a fit to a
+ carbon-capture material.}
+ \label{fig:cycle}
+\end{figure}
+
+\section{Computational illustrations}
+\label{sec:computations}
+
+The numerical work evaluates closed-form formulas and checks implementations;
+it does not validate the state model.  All examples are dimensionless except
+where a published or stoichiometric value is explicitly stated.
+
+\subsection{Payload alignment under a humidity perturbation}
+
+Consider three states with payloads $(0,0,1)$ and a two-component protocol
+$v=(2,h)$.  In the first model the stoichiometric vectors are
+\[
+ s_1=(0,0),\qquad s_2=(0,4),\qquad s_3=(1,0).
+\]
+The water-sensitive state $s_2$ carries no carbon.  Once $4h$ exceeds the
+carbon-state score, it increases the global protocol width but cannot improve
+the positive payload envelope.  In a comparison model, set
+$s_3=(1,2)$ so that the carbon-bearing state responds to water.  The exact
+positive envelope then continues to rise with $h$ through the increasing
+score gap between $s_3$ and $s_1$.  At $h=1$ the ordering of $s_2$ and $s_3$
+changes, but that change does not stop the growth of the aligned
+$s_3$--$s_1$ contribution.  Figure~\ref{fig:alignment} shows the distinction.
+
+\begin{figure}[t]
+ \centering
+ \includegraphics[width=0.82\linewidth]{figures/payload_alignment.pdf}
+ \caption{Global protocol width versus the exact payload-aware envelope in
+ two declared three-state models.  A water-sensitive state carrying no
+ carbon can make the coarse bound approach unity while leaving the exact
+ positive carbon envelope unchanged.}
+ \label{fig:alignment}
+\end{figure}
+
+\subsection{Why baseline constraints change the answer}
+
+Use the first humidity-state model at $h=1.5$, so
+$c=(0,0,1)$ and $a=(0,6,2)$.  Its unrestricted class envelope is
+$0.46212$.  Suppose independent state-population information instead restricts
+the regeneration baseline to the line segment with endpoints
+\[
+ u=(0.180,0.006,0.814),\qquad
+ v=(0.934,0.002,0.064).
+\]
+These numbers are deliberately illustrative, not fitted to N5 or another
+material.  Theorem~\ref{thm:polytope} gives an interior maximizing parameter
+$t_*^Q=0.79748$ and baseline
+\[
+ q(t_*^Q)=(0.78130,0.00281,0.21589).
+\]
+The exact constrained envelope is $0.23856$, roughly half the unrestricted
+class value and larger than either endpoint value.  Thus merely evaluating
+the vertices of a baseline uncertainty polytope can miss the optimum, while
+the one-skeleton critical-point formula remains exact.
+
+\begin{table}[t]
+\centering
+\caption{Exact constrained-baseline illustration for
+$c=(0,0,1)$ and $a=(0,6,2)$.  Values are deterministic evaluations of the
+printed state vectors.}
+\label{tab:polytope}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Quantity & Signed payload change\\
+\midrule
+Unrestricted simplex envelope & $0.46212$\\
+Segment endpoint $u$ & $-0.11586$\\
+Segment endpoint $v$ & $0.14962$\\
+Exact segment maximum & $0.23856$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{A public humidity contrast and what it does not identify}
+
+Shen et al. reported replicate DAC uptakes for an N5-dGA electric-swing
+sorbent under dry and humid feed conditions \cite{Shen2026}.  The declared
+adsorption protocol used $0.065$ g of sorbent at $25\,^{\circ}\mathrm C$,
+$400$ ppm $\mathrm{CO_2}$ in nitrogen, $1000\ \mathrm{mL\,min^{-1}}$ inlet
+flow, and either $0\%$ or $80\%$ relative humidity.  Table~\ref{tab:n5}
+transcribes all six uptake values from the official source-data workbook.
+
+\begin{table}[t]
+\centering
+\caption{Reported N5-dGA uptake replicates under the stated adsorption
+protocol \cite{Shen2026}.  Values are transcribed from the official CC BY 4.0
+source-data workbook (\url{https://creativecommons.org/licenses/by/4.0/});
+means and sample standard deviations were recalculated.
+The article was an unedited early version when checked.}
+\label{tab:n5}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Condition & Replicate 1 & Replicate 2 & Replicate 3 & Mean & Sample SD\\
+ & \multicolumn{5}{c}{$\mathrm{mmol\,g^{-1}}$}\\
+\midrule
+$0\%$ RH  & 2.82 & 2.86 & 3.11 & 2.93 & 0.16\\
+$80\%$ RH & 6.24 & 6.66 & 6.81 & 6.57 & 0.30\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The humid-minus-dry mean is $3.64\ \mathrm{mmol\,g^{-1}}$, and the ratio is
+$2.24$.  These six observations show a protocol-locked humidity association;
+they do not identify an equilibrium state polytope, state scores, or a causal
+mechanism.  In particular, the data alone cannot distinguish a water-sensitive
+empty state from water coupling to a carbon-bearing state---the two mechanisms
+separated in Figure~\ref{fig:alignment}.  The result is reported uptake, not
+an equilibrium or released cyclic working capacity.  Thus this dataset
+motivates the payload-alignment question but cannot validate
+Theorem~\ref{thm:main} without state-resolved measurements.
+
+\subsection{Algorithm and verification}
+
+For fixed scores, Theorem~\ref{thm:main} is evaluated by scanning ordered
+pairs, retaining those with positive payload--score alignment, and taking the
+largest value.  The cost is $O(N^2)$ and the storage cost is $O(1)$ beyond the
+input.  The protocol-box result has cost $O(N^2d)$ using
+\cref{eq:box-support}.  No nonlinear optimizer is required.
+
+The reference implementation was checked against exact two-state equality,
+oppositely ordered states, random full-support baseline distributions, and
+explicit enumeration of protocol-box vertices.  Separate tests recover the
+analytic scalar cycle factor and the simplex formula, and compare the
+polytopal edge algorithm with a dense scan.  These tests check the software,
+not the theorem or the chemical adequacy of a state set.  Reproduction
+commands and exact figure inputs are listed in Appendix~\ref{app:repro}.
+
+\section{Counterexamples and claim boundaries}
+\label{sec:counterexamples}
+
+\subsection{A large score width need not move carbon}
+Proposition~\ref{prop:arbitrarily-loose} already gives the central
+counterexample.  In the limiting case $\varepsilon=0$, the global score width
+can be arbitrarily large while the maximum positive payload change is zero.
+The protocol preferentially populates an empty state.
+
+\subsection{A large stoichiometric ceiling is not a working capacity}
+Let a molecule admit a formal state with payload $C$, but suppose all
+protocol scores are equal.  Then $p=q$ and Theorem~\ref{thm:main} gives
+$W=0$ for every $q$, regardless of $C$.  Stoichiometry cannot replace
+endpoint selectivity.
+
+\subsection{An upper envelope is not a positive certificate}
+Even if the right-hand side of \cref{eq:main} exceeds a target, a fixed
+material may assign negligible baseline weight to the optimizing states, may
+not equilibrate, or may decompose.  The inequality supplies no lower bound on
+its capacity.  A positive certificate requires independently validated state
+free energies or endpoint populations and finite-rate access.
+
+\subsection{Endpoint equilibrium does not imply finite-cycle delivery}
+In Proposition~\ref{prop:cycle}, $F_{\rm cyc}\to0$ if either leg exposure
+tends to zero, even when the equilibrium envelope is maximal.  Conversely,
+large leg exposures cannot overcome a zero equilibrium envelope.  Selectivity
+and kinetics impose separate necessary conditions.
+
+\subsection{Isolated-molecule energies do not establish a humid solid phase}
+Electronic or semiempirical energies of isolated reactant--product clusters
+omit crystal packing, polymorphism, configurational entropy, phonons, water
+stoichiometry, phase separation, and transport.  Such products can also change
+connectivity during optimization, so the intended species identity must be
+verified rather than inferred from an input graph.  No quantum-chemical value
+appears in a theorem or candidate conclusion.
+
+\subsection{Capacity metrics are protocol and denominator dependent}
+One-shot reactive fixation, reusable adsorption, high-pressure storage, and
+catalytic turnover cannot be ranked by a single mass-normalized number.
+Support mass, water, counterions, replenished reagents, unrecovered carbon,
+and capacity loss must be counted under the chosen protocol.  The present
+theory begins after that accounting convention and state payload have been
+declared; it does not choose the convention.
+
+\section{Relation to established theory and adsorption models}
+\label{sec:prior}
+
+The hyperbolic tangent in this paper is not new.  Birkhoff's contraction
+coefficient and Bushell's refinements place positive mappings in Hilbert's
+projective metric \cite{Birkhoff1957,Bushell1973Hilbert}.  Sharp relations
+between projective distance and distinguishability or total variation appear
+in later mathematical and information-theoretic treatments; in particular,
+Proposition~7 and Corollary~15 of Reeb, Kastoryano, and Wolf give the relevant
+base-norm and sharpness statements \cite{Reeb2011}.  Denominator-fixing arguments for
+ratio-valued robustness problems also predate this work
+\cite{Lavine1991,LavineWassermanWolpert1991,Wasserman1993,Cozman1999}.
+The related linear-fractional transformations and parametric algorithms are
+classical \cite{CharnesCooper1962,Dinkelbach1967}, as is support reduction for
+moment-constrained probability measures \cite{Winkler1988}.  Finally,
+\cref{eq:covariance-form} places the objective within the classical
+Korkine--Gr\"uss covariance tradition \cite{Gruss1935}.
+
+In adsorption, the optimized two-state/Langmuir delivery formula is
+established \cite{Matranga1992,BhatiaMyers2006}, as are statistical-mechanical
+models with cooperative or dynamic states \cite{Simon2017}.  Every two-state
+slice used in the proof of Theorem~\ref{thm:main} is therefore familiar.  The
+mathematical distinction here is the exact assembly of all slices when each
+state has its own payload: the optimizer is selected by the product of an
+aligned payload gap and the projective separation of that same pair, rather
+than by independent global ranges.  The support-function formula then makes
+that pairing explicit over a multicomponent protocol set.
+
+The source search covered likelihood-ratio robustness, Hilbert metric,
+posterior expectation bounds, fractional programming, moment-set extreme
+points, covariance inequalities, binding polynomials, adsorption delivery,
+cooperative adsorption, and protocol-sensitive DAC metrics.  No checked
+source states the exact finite-state payload identity
+\cref{eq:main} or the protocol-set formula \cref{eq:robust}.  Because the proof is
+elementary once these established ingredients are combined, the appropriate
+claim is a provisionally novel refinement and application, not a new
+foundational contraction theorem.
+
+\section{Limitations and research use}
+\label{sec:limitations}
+
+The framework has five principal limitations.
+
+\begin{enumerate}[label=(L\arabic*)]
+\item \textbf{Finite common state space.}  Both endpoints must be represented
+by one declared finite state set.  Continuous phases require discretization
+or a separate measure-theoretic extension.  Missing states invalidate a
+chemical certificate.
+\item \textbf{Exponential endpoint tilt.}  The endpoint ratio must have the
+form \cref{eq:tilt}.  At variable temperature, full reduced free-energy
+differences are required.  Irreversible endpoint populations need not obey
+this model.
+\item \textbf{State-observable payload.}  Recovery, degradation, or leakage
+that depends on history requires additional state variables.  An occupancy
+difference is not automatically durable captured carbon.
+\item \textbf{Optimized baseline.}  The sharp envelope varies $q$.  It can
+exclude an entire class, but passing it only says that some baseline weights
+would be compatible with the target.
+\item \textbf{Restricted kinetics.}  The finite-cycle formula applies only to
+the scalar affine laws \cref{eq:ads-leg}--\cref{eq:reg-leg}.  It is not a
+general bound for nonlinear multistate transport.
+\end{enumerate}
+
+Within those limits, the result suggests a disciplined inverse-design
+workflow.  First define a protocol and a carbon accounting convention.
+Second enumerate or bound the chemically admissible states and their
+payloads.  Third compute state-score differences, including coupled water,
+ion, and electrochemical terms when relevant.  Fourth use
+\cref{eq:main,eq:robust} to exclude insufficient state sets and
+\cref{eq:inverse} to identify the pairs requiring thermodynamic
+characterization.  Only after this screening should detailed phase and
+kinetic computation or experiment be used to seek a positive result.
+
+\section{Conclusion}
+
+For a finite sorbent state model related across endpoints by an exponential
+tilt, the largest possible positive working payload over unknown baseline
+weights is exactly a maximum over payload-aligned state pairs.  The score
+contrast and payload contrast must occur on the same pair; independent global
+ranges can substantially overstate what the model permits.  This observation
+yields exact multicomponent, uncertainty, and inverse-target formulas and
+combines transparently with a separately assumed scalar finite-cycle model.
+
+The result is a mathematical exclusion tool.  It does not discover a material,
+prove an uptake, or certify a cycle.  Its practical value is instead to make
+failure auditable: a proposed state model can be rejected because no pair
+simultaneously provides sufficient carbon payload and protocol response.
+Whether this refinement materially improves real sorbent screening is an
+experimental and modeling question for future work.
+
+\section*{Statements and declarations}
+
+\paragraph{Funding.} No external funding was received for this work.
+
+\paragraph{Competing interests.} The author declares no financial or
+non-financial competing interests directly related to this manuscript.
+
+\paragraph{Author contribution.} Dakota Rain Lock conceived and directed the
+research program, curated the mathematical and computational outputs, and
+takes responsibility for the decision to submit the manuscript.
+
+\paragraph{Ethics approval.} Not applicable; the work involves no human
+participants, animals, or biological specimens.
+
+\paragraph{Data and code availability.}
+
+All numerical values required to reconstruct the figures are generated from
+the formulas and parameter tables printed here, and every empirical observation
+used in the numerical summary is reproduced in the paper.  No external
+spreadsheet, unpublished dataset, or software package is required to verify any
+result.  The reference Python implementation, unit tests, machine-readable
+mirrors, and build files are available at
+\url{https://github.com/dakotalock/payload-aligned-working-capacity-envelopes}.
+
+\paragraph{AI-assisted research disclosure.}
+
+This research program was conceived, directed, curated, and prepared by
+Dakota Rain Lock.  OpenAI ChatGPT and Codex were used extensively for
+mathematical derivation, proof development, literature auditing,
+computational implementation, drafting, and adversarial review.  The author
+does not claim to have independently derived or personally verified every
+intermediate calculation.  The author assumes responsibility for the decision
+to publish the manuscript, and independent specialist verification is invited.
+
+\section*{Acknowledgments}
+
+The author thanks the developers and maintainers of the open scientific
+software used for reproducible computation.  No outside researcher is claimed
+to have endorsed this manuscript.
+
+\appendix
+
+\section{Equality calculation for a two-state tilt}
+\label{app:two-state}
+
+For completeness, write $d_c=c_i-c_j$ and $d_r=r_i-r_j$.  From
+\cref{eq:two-state}, the nonconstant factor is
+\[
+ f(t)=\frac{t(1-t)}{r_j+t(r_i-r_j)}.
+\]
+Its derivative has numerator
+\[
+ r_j(1-2t)-(r_i-r_j)t^2.
+\]
+The root in $[0,1]$ is
+\[
+ t_*=\frac{\sqrt{r_j}}{\sqrt{r_i}+\sqrt{r_j}}.
+\]
+The endpoints give zero, so for $d_cd_r>0$ this root is the unique maximum.
+Substitution gives
+\[
+ \frac{|\sqrt{r_i}-\sqrt{r_j}|}{\sqrt{r_i}+\sqrt{r_j}}
+ =\frac{|e^{(a_i-a_j)/2}-1|}{e^{(a_i-a_j)/2}+1}
+ =\tanh\!\left(\frac{|a_i-a_j|}{4}\right).
+\]
+
+\section{Exact inputs for the displayed illustrations}
+\label{app:inputs}
+
+Table~\ref{tab:alignment-inputs} gives the full state inputs for
+Figure~\ref{fig:alignment}.  The horizontal grid is
+$h\in\{0,0.05,\ldots,4.00\}$; the plotted values are obtained directly from
+Theorem~\ref{thm:main}.  Table~\ref{tab:cycle-inputs} gives the full grid for
+Figure~\ref{fig:cycle}; every plotted cell is obtained from
+\cref{eq:cycle-factor}.
+
+\begin{table}[ht]
+\centering
+\caption{Inputs for the payload-alignment illustration.}
+\label{tab:alignment-inputs}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Model & Payloads $c_i$ & State vectors $s_i$ & Protocol $v$\\
+\midrule
+Water-only extreme
+& $(0,0,1)$ & $((0,0),(0,4),(1,0))$ & $(2,h)$\\
+Water-coupled carbon
+& $(0,0,1)$ & $((0,0),(0,4),(1,2))$ & $(2,h)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Inputs for the scalar finite-cycle illustration.}
+\label{tab:cycle-inputs}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Quantity & Values\\
+\midrule
+$k_at_a$ & $0,0.25,0.50,\ldots,5.00$\\
+$k_rt_r$ & $0,0.25,0.50,\ldots,5.00$\\
+Cell value & $(1-e^{-k_at_a})(1-e^{-k_rt_r})/(1-e^{-k_at_a-k_rt_r})$\\
+Zero convention & $0$ if both exposures vanish\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Reference algorithm and reproducibility}
+\label{app:repro}
+
+The following pseudocode evaluates the exact fixed-protocol envelope.  Set
+$B\leftarrow0$.  For every ordered pair $(i,j)$, compute
+$d_c\leftarrow c_i-c_j$ and $d_a\leftarrow a_i-a_j$.  If $d_cd_a>0$, make
+the update
+\[
+ B\leftarrow\max\{B,|d_c|\tanh(|d_a|/4)\}.
+\]
+Return $B$ after all pairs have been examined.
+
+The protocol-box algorithm replaces $d_a$ for each ordered pair with
+\[
+ \max\left\{0,(s_i-s_j)\cdot u+
+ \sum_k\rho_k|(s_i-s_j)_k|\right\}.
+\]
+The implementation uses Python's standard library for certificates and
+NumPy/Matplotlib only for plotting.  The repository README gives the literal
+test, table-generation, figure-generation, and compilation commands.  Any
+current Tectonic or a standard pdfLaTeX/BibTeX toolchain may be used.  The
+manuscript figures are deterministic evaluations of the printed formulas and
+inputs.
+
+\section{Claim-status table}
+\label{app:claims}
+
+\begin{longtable}{@{}P{0.38\linewidth}P{0.20\linewidth}P{0.34\linewidth}@{}}
+\caption{Status of the principal claims.}\label{tab:claims}\\
+\toprule
+Claim & Status & Limitation\\
+\midrule
+\endfirsthead
+\toprule
+Claim & Status & Limitation\\
+\midrule
+\endhead
+Sharp range-only $\tanh(\Omega/4)$ bound
+& Established prior art
+& Reproduced for notation; not claimed as new.\\
+Payload-aligned pairwise identity, Theorem~\ref{thm:main}
+& Proved; provisionally novel formulation
+& Finite exponential-tilt model; priority needs external review.\\
+Polytopal baseline one-skeleton reduction, Theorem~\ref{thm:polytope}
+& Proved
+& Requires a vertex--edge representation of the admissible baseline set.\\
+Protocol-set exclusion formula, Theorem~\ref{thm:robust}
+& Proved; provisionally novel application
+& Upper envelope over baseline weights, not positive performance.\\
+Scalar periodic-cycle factor
+& Proved; elementary affine recurrence
+& Not a general multistate kinetic theorem.\\
+N5 dry/humid uptake table
+& Source-reported data; summaries recalculated
+& Motivation only; it does not identify or validate a state model.\\
+Computational discovery of a record material
+& Not established
+& Requires protocol-matched experimental evidence.\\
+\bottomrule
+\end{longtable}
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\end{document}

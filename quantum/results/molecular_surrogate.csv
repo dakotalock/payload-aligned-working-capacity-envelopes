@@ -1,0 +1,17 @@
+candidate,product_state,co2_count,environment,reaction_energy_kj_mol_product,reaction_energy_kj_mol_co2,scope
+ethylenediamine,carbamate_1,1,gas,-24.72495115327104,-24.72495115327104,isolated-molecule GFN2-xTB surrogate; not a solid free energy
+ethylenediamine,carbamate_1,1,water_alpb,-62.482828916487094,-62.482828916487094,isolated-molecule GFN2-xTB surrogate; not a solid free energy
+piperazine,carbamate_1,1,gas,10.570023752564861,10.570023752564861,isolated-molecule GFN2-xTB surrogate; not a solid free energy
+piperazine,carbamate_1,1,water_alpb,-36.3220942598052,-36.3220942598052,isolated-molecule GFN2-xTB surrogate; not a solid free energy
+diethylenetriamine,carbamate_1,1,gas,-23.677121260887002,-23.677121260887002,isolated-molecule GFN2-xTB surrogate; not a solid free energy
+diethylenetriamine,carbamate_1,1,water_alpb,-65.81932428685833,-65.81932428685833,isolated-molecule GFN2-xTB surrogate; not a solid free energy
+tris(aminomethyl)methane,carbamate_1,1,gas,-38.5434072219086,-38.5434072219086,isolated-molecule GFN2-xTB surrogate; not a solid free energy
+tris(aminomethyl)methane,carbamate_1,1,water_alpb,-93.55397939779876,-93.55397939779876,isolated-molecule GFN2-xTB surrogate; not a solid free energy
+TAME,carbamate_1,1,gas,-43.47868555753388,-43.47868555753388,isolated-molecule GFN2-xTB surrogate; not a solid free energy
+TAME,carbamate_1,1,water_alpb,-104.2864978364034,-104.2864978364034,isolated-molecule GFN2-xTB surrogate; not a solid free energy
+TAMM,carbamate_1,1,gas,-22.631527977668362,-22.631527977668362,isolated-molecule GFN2-xTB surrogate; not a solid free energy
+TAMM,carbamate_1,1,water_alpb,-113.52810709564437,-113.52810709564437,isolated-molecule GFN2-xTB surrogate; not a solid free energy
+TAMM,carbamate_2,2,gas,-52.171021567577384,-26.085510783788692,isolated-molecule GFN2-xTB surrogate; not a solid free energy
+TAMM,carbamate_2,2,water_alpb,-170.1857522656112,-85.0928761328056,isolated-molecule GFN2-xTB surrogate; not a solid free energy
+TriH,carbamate_1,1,gas,-34.23374836970461,-34.23374836970461,isolated-molecule GFN2-xTB surrogate; not a solid free energy
+TriH,carbamate_1,1,water_alpb,-69.31609916936735,-69.31609916936735,isolated-molecule GFN2-xTB surrogate; not a solid free energy
