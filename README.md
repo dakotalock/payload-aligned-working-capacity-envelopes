@@ -17,6 +17,11 @@ The primary target is a durable humid-DAC material at 400 ppm CO2. A material
 is only a **computational candidate** until synthesized and independently
 measured under the preregistered protocol in `METRIC_DESIGN_MEMO.md`.
 
+
+## Research credit
+
+**GPT-5.6 Sol (OpenAI)** was the model behind the original research and manuscript development, as recorded by project lead Dakota Rain Lock. Dakota conceived and directed the project and is the named author. This model credit supplements the manuscript’s existing ChatGPT and Codex disclosure; it does not change the author byline or archived manuscript.
+
 ## Reproduce the initial screen
 
 ```bash
